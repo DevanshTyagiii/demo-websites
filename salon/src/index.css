@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 270 30% 7%;
+    --foreground: 40 20% 90%;
+
+    --card: 270 28% 10%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 270 28% 10%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 275 40% 55%;
+    --primary-foreground: 40 20% 95%;
+
+    --secondary: 270 20% 15%;
+    --secondary-foreground: 40 20% 88%;
+
+    --muted: 270 15% 14%;
+    --muted-foreground: 270 10% 55%;
+
+    --accent: 42 50% 62%;
+    --accent-foreground: 270 30% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 15% 18%;
+    --input: 270 15% 18%;
+    --ring: 275 40% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 270 28% 8%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 275 40% 55%;
+    --sidebar-primary-foreground: 40 20% 95%;
+    --sidebar-accent: 270 20% 15%;
+    --sidebar-accent-foreground: 40 20% 88%;
+    --sidebar-border: 270 15% 18%;
+    --sidebar-ring: 275 40% 55%;
+
+    /* Custom luxury tokens */
+    --lavender-glow: 275 60% 70%;
+    --champagne: 42 50% 62%;
+    --mauve: 300 15% 40%;
+    --deep-plum: 270 35% 10%;
+    --midnight: 270 40% 5%;
+
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-sans-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .glass-card {
+    @apply bg-card/30 backdrop-blur-xl border border-border/40 rounded-lg;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px hsl(var(--lavender-glow) / 0.15),
+                0 0 60px hsl(var(--lavender-glow) / 0.05);
+  }
+
+  .glow-button {
+    box-shadow: 0 0 25px hsl(var(--lavender-glow) / 0.3),
+                0 0 50px hsl(var(--lavender-glow) / 0.1);
+  }
+
+  .gold-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--champagne) / 0.4), transparent);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--champagne)), hsl(42 60% 75%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(270 30% 7%),
+      hsl(270 35% 10%),
+      hsl(275 30% 12%),
+      hsl(270 35% 10%),
+      hsl(270 30% 7%)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
